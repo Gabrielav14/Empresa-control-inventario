@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FerreTek Industrial - Control de Inventario</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <main class="container py-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white py-3">
+                <h1 class="h3 mb-0 text-center">FerreTek Industrial</h1>
+                <p class="mb-0 text-center text-muted small">Sistema Integral de Administración de Inventario</p>
+            </div>
+
+            <div class="card-body p-4">
+                <h2 class="fs-4 mb-3 text-secondary">Artículos en Existencia</h2>
+                
+                <div class="table-responsive mb-5">
+                    <table class="table table-striped table-hover align-middle border">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Departamento</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaInventario">
+                            </tbody>
+                    </table>
+                </div>
+
+                <hr class="my-4">
+
+                <h2 class="fs-4 mb-4 text-secondary">Registrar Nuevo Ítem de Inventario</h2>
+                
+                <form id="formInventario" onsubmit="event.preventDefault();">
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3"> 
+                            <label for="txtNombre" class="form-label fw-semibold">Nombre del artículo</label>
+                            <input type="text" id="txtNombre" class="form-control" placeholder="Ej. Taladro Inalambrico" required>
+                        </div>
+                        <div class="col-md-6 form-group mb-3"> 
+                            <label for="txtCategoria" class="form-label fw-semibold">Categoría</label>
+                            <input type="text" id="txtCategoria" class="form-control" placeholder="Ej. Herramientas Elwctricas" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4"> 
+                            <label for="txtDepartamento" class="form-label fw-semibold">Departamento asignado</label>
+                            <input type="text" id="txtDepartamento" class="form-control" placeholder="Ej. Construccion y Mantenimiento" required>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">  
+                            <label for="txtStock" class="form-label fw-semibold">Cantidad en Stock</label>
+                            <input type="number" id="txtStock" class="form-control" min="0" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="button" class="btn btn-success px-4" id="btnAgregar">
+                            Añadir al Inventario
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="./JS/script.js"></script>
+</body>
+
+</html>
